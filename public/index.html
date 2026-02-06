@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Byship — Logistics Orchestration Control Plane</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="workspace">
+          <div class="workspace__label">Workspace</div>
+          <div class="workspace__selector">
+            Northwind Logistics
+            <span class="badge">Ops</span>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <div class="nav__section">
+            <div class="nav__title">Core</div>
+            <a class="nav__item active" href="#">Dashboard</a>
+            <a class="nav__item" href="#">Shipments</a>
+            <a class="nav__item" href="#">Integrations</a>
+            <a class="nav__item" href="#">Routes</a>
+            <a class="nav__item" href="#">Shipment Actions</a>
+            <a class="nav__item" href="#">Codex</a>
+          </div>
+
+          <div class="nav__section">
+            <div class="nav__title">Logs</div>
+            <a class="nav__item" href="#">Action Executions</a>
+            <a class="nav__item" href="#">Shipment Events</a>
+            <a class="nav__item" href="#">Workflow Runs</a>
+            <a class="nav__item" href="#">Webhook Deliveries</a>
+          </div>
+
+          <div class="nav__section">
+            <div class="nav__title">Advanced</div>
+            <a class="nav__item" href="#">Webhooks</a>
+            <a class="nav__item" href="#">Template Variables</a>
+            <a class="nav__item" href="#">API Keys</a>
+          </div>
+        </nav>
+
+        <div class="sidebar__footer">
+          <button class="ghost-button">Profile</button>
+          <button class="ghost-button">Settings</button>
+          <button class="ghost-button">Help / Docs / FAQ</button>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="header">
+          <div>
+            <p class="eyebrow">Byship Control Plane</p>
+            <h1>Logistics orchestration, standardized and observable.</h1>
+            <p class="subhead">
+              Build predictable workflows across courier providers with routing, actions,
+              and real-time execution visibility.
+            </p>
+          </div>
+          <div class="header__actions">
+            <button class="primary-button">Create workflow</button>
+            <button class="secondary-button">Add integration</button>
+          </div>
+        </header>
+
+        <section class="grid" aria-label="Operational highlights">
+          <article class="card">
+            <h3>Shipment health</h3>
+            <p class="card__metric">98.6%</p>
+            <p class="card__meta">Stable last 24 hours</p>
+          </article>
+          <article class="card">
+            <h3>Active workflows</h3>
+            <p class="card__metric">12</p>
+            <p class="card__meta">3 running in draft</p>
+          </article>
+          <article class="card">
+            <h3>Courier coverage</h3>
+            <p class="card__metric">7 providers</p>
+            <p class="card__meta">14 connected accounts</p>
+          </article>
+          <article class="card">
+            <h3>Webhook delivery</h3>
+            <p class="card__metric">99.4%</p>
+            <p class="card__meta">4 retries pending</p>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="panel__header">
+            <div>
+              <h2>Integrations</h2>
+              <p>Courier providers abstracted into a standardized execution layer.</p>
+            </div>
+            <button class="secondary-button">Manage accounts</button>
+          </div>
+          <div class="grid grid--three">
+            <article class="card">
+              <div class="card__title">
+                <h3>Atlas Freight</h3>
+                <span class="status status--healthy">Healthy</span>
+              </div>
+              <p class="card__meta">Journeys: Next-day, Ground, International</p>
+              <p class="card__meta">Accounts connected: 4</p>
+              <div class="card__footer">
+                <span class="badge">Webhook URL</span>
+                <span class="mono">/hooks/atlas-freight/primary</span>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card__title">
+                <h3>HarborLine</h3>
+                <span class="status status--warning">Attention</span>
+              </div>
+              <p class="card__meta">Journeys: Two-day, Temperature Control</p>
+              <p class="card__meta">Accounts connected: 2</p>
+              <div class="card__footer">
+                <span class="badge">Webhook URL</span>
+                <span class="mono">/hooks/harborline/ops</span>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card__title">
+                <h3>Skylink Express</h3>
+                <span class="status status--healthy">Healthy</span>
+              </div>
+              <p class="card__meta">Journeys: Same-day, Overnight</p>
+              <p class="card__meta">Accounts connected: 3</p>
+              <div class="card__footer">
+                <span class="badge">Webhook URL</span>
+                <span class="mono">/hooks/skylink/main</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__header">
+            <div>
+              <h2>Shipment actions</h2>
+              <p>Standardized actions that execute across couriers.</p>
+            </div>
+            <button class="secondary-button">Create action</button>
+          </div>
+          <div class="grid grid--three">
+            <article class="card">
+              <div class="card__title">
+                <h3>Create shipment</h3>
+                <span class="status status--healthy">Healthy</span>
+              </div>
+              <p class="card__meta">Journeys: Ground, Next-day, Overnight</p>
+              <p class="card__meta">Couriers: Atlas, Skylink, HarborLine</p>
+              <p class="card__meta">Last used: 4 minutes ago</p>
+            </article>
+            <article class="card">
+              <div class="card__title">
+                <h3>Cancel shipment</h3>
+                <span class="status status--healthy">Healthy</span>
+              </div>
+              <p class="card__meta">Journeys: All</p>
+              <p class="card__meta">Couriers: All connected</p>
+              <p class="card__meta">Last used: 25 minutes ago</p>
+            </article>
+            <article class="card">
+              <div class="card__title">
+                <h3>Generate labels</h3>
+                <span class="status status--draft">Draft</span>
+              </div>
+              <p class="card__meta">Journeys: Ground, International</p>
+              <p class="card__meta">Couriers: Atlas, HarborLine</p>
+              <p class="card__meta">Last used: Not yet used</p>
+            </article>
+          </div>
+          <div class="split-view">
+            <div class="split-view__panel">
+              <div class="panel__header">
+                <div>
+                  <h3>Journey configuration</h3>
+                  <p>Match actions to business-ready journey types.</p>
+                </div>
+              </div>
+              <div class="stack">
+                <article class="card card--compact">
+                  <div class="card__title">
+                    <h4>Next-day delivery</h4>
+                    <span class="status status--healthy">Live</span>
+                  </div>
+                  <p class="card__meta">Auto-select courier based on SLA + cost.</p>
+                </article>
+                <article class="card card--compact">
+                  <div class="card__title">
+                    <h4>International priority</h4>
+                    <span class="status status--draft">Draft</span>
+                  </div>
+                  <p class="card__meta">Requires customs data validation.</p>
+                </article>
+              </div>
+            </div>
+            <div class="split-view__panel">
+              <div class="panel__header">
+                <div>
+                  <h3>Payload template</h3>
+                  <p>Structured payload with defaults and validation.</p>
+                </div>
+                <button class="ghost-button">View full editor</button>
+              </div>
+              <div class="code-block">
+                <div class="code-line">{
+                  "shipment": {
+                    "destination": "{{destination}}",
+                    "service_level": "next_day",
+                    "metadata": {
+                      "order_id": "{{order_id}}"
+                    }
+                  }
+                }</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__header">
+            <div>
+              <h2>Routes (allocation engine)</h2>
+              <p>Define strategy-driven traffic flow for shipment creation.</p>
+            </div>
+            <button class="secondary-button">New route</button>
+          </div>
+          <div class="grid grid--two">
+            <article class="card">
+              <div class="card__title">
+                <h3>Distributed — North America</h3>
+                <span class="status status--healthy">Active</span>
+              </div>
+              <p class="card__meta">40% Atlas · 35% Skylink · 25% HarborLine</p>
+              <p class="card__meta">Traffic flows by weight class & SLA priority.</p>
+              <div class="allocation">
+                <div class="allocation__row">
+                  <span>Atlas Freight</span>
+                  <span class="allocation__bar" style="--value: 40%"></span>
+                  <span>40%</span>
+                </div>
+                <div class="allocation__row">
+                  <span>Skylink Express</span>
+                  <span class="allocation__bar" style="--value: 35%"></span>
+                  <span>35%</span>
+                </div>
+                <div class="allocation__row">
+                  <span>HarborLine</span>
+                  <span class="allocation__bar" style="--value: 25%"></span>
+                  <span>25%</span>
+                </div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card__title">
+                <h3>Single courier — Pharma</h3>
+                <span class="status status--healthy">Active</span>
+              </div>
+              <p class="card__meta">HarborLine selected for temperature control.</p>
+              <p class="card__meta">Fallback enabled: Atlas Freight (10%).</p>
+              <div class="allocation">
+                <div class="allocation__row">
+                  <span>HarborLine</span>
+                  <span class="allocation__bar" style="--value: 90%"></span>
+                  <span>90%</span>
+                </div>
+                <div class="allocation__row">
+                  <span>Atlas Freight</span>
+                  <span class="allocation__bar" style="--value: 10%"></span>
+                  <span>10%</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__header">
+            <div>
+              <h2>Codex workflows</h2>
+              <p>Opinionated orchestration that reads like business logic.</p>
+            </div>
+            <button class="secondary-button">Publish workflow</button>
+          </div>
+          <div class="grid grid--two">
+            <article class="card">
+              <div class="card__title">
+                <h3>High-value SLA protection</h3>
+                <span class="status status--healthy">Active</span>
+              </div>
+              <p class="card__meta">Trigger: Shipment created</p>
+              <p class="card__meta">Last run: 12 minutes ago</p>
+              <div class="workflow">
+                <div class="workflow__step">Trigger → API</div>
+                <div class="workflow__step">Condition → Value &gt; $500</div>
+                <div class="workflow__step">Action → Create shipment</div>
+                <div class="workflow__step">Route → Distributed (NA)</div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card__title">
+                <h3>International compliance</h3>
+                <span class="status status--draft">Draft</span>
+              </div>
+              <p class="card__meta">Trigger: Customs update</p>
+              <p class="card__meta">Last run: Not yet run</p>
+              <div class="workflow">
+                <div class="workflow__step">Trigger → Event</div>
+                <div class="workflow__step">Condition → Missing HS codes</div>
+                <div class="workflow__step">Action → Pause shipment</div>
+                <div class="workflow__step">Notify → Compliance queue</div>
+              </div>
+            </article>
+          </div>
+          <div class="builder">
+            <div class="builder__flow">
+              <div class="builder__step">
+                <span class="pill">Trigger</span>
+                <strong>API call received</strong>
+                <p>Incoming shipment request.</p>
+              </div>
+              <div class="builder__step">
+                <span class="pill">Condition</span>
+                <strong>Journey type = Overnight</strong>
+                <p>AND region = West Coast.</p>
+              </div>
+              <div class="builder__step">
+                <span class="pill">Shipment action</span>
+                <strong>Create shipment</strong>
+                <p>Executes with normalized payload.</p>
+              </div>
+              <div class="builder__step">
+                <span class="pill">Route</span>
+                <strong>Round-robin (West)</strong>
+                <p>Balances between two couriers.</p>
+              </div>
+            </div>
+            <div class="builder__config">
+              <h3>Configuration</h3>
+              <div class="config-row">
+                <span>Validation</span>
+                <span class="status status--healthy">All checks passing</span>
+              </div>
+              <div class="config-row">
+                <span>Execution mode</span>
+                <span class="mono">Auto-publish after review</span>
+              </div>
+              <div class="config-row">
+                <span>Advanced options</span>
+                <button class="ghost-button">Show</button>
+              </div>
+              <div class="builder__actions">
+                <button class="secondary-button">Pause</button>
+                <button class="primary-button">Publish</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__header">
+            <div>
+              <h2>Shipments</h2>
+              <p>Normalized status view with correlated execution events.</p>
+            </div>
+            <button class="secondary-button">View all shipments</button>
+          </div>
+          <div class="card table">
+            <div class="table__row table__header">
+              <span>Shipment ID</span>
+              <span>Status</span>
+              <span>Journey</span>
+              <span>Courier</span>
+              <span>Last updated</span>
+            </div>
+            <div class="table__row">
+              <span class="mono">BY-410392</span>
+              <span class="status status--healthy">In transit</span>
+              <span>Next-day</span>
+              <span>Atlas Freight</span>
+              <span>2 minutes ago</span>
+            </div>
+            <div class="table__row">
+              <span class="mono">BY-410116</span>
+              <span class="status status--warning">Exception</span>
+              <span>International</span>
+              <span>HarborLine</span>
+              <span>18 minutes ago</span>
+            </div>
+            <div class="table__row">
+              <span class="mono">BY-409992</span>
+              <span class="status status--healthy">Delivered</span>
+              <span>Ground</span>
+              <span>Skylink Express</span>
+              <span>1 hour ago</span>
+            </div>
+          </div>
+          <div class="timeline">
+            <h3>Shipment timeline — BY-410116</h3>
+            <div class="timeline__event">
+              <span class="dot"></span>
+              <div>
+                <strong>Shipment event</strong>
+                <p>Customs documentation missing. Workflow paused for review.</p>
+              </div>
+              <span class="mono">15:42</span>
+            </div>
+            <div class="timeline__event">
+              <span class="dot"></span>
+              <div>
+                <strong>Action execution</strong>
+                <p>Label regeneration queued with HarborLine.</p>
+              </div>
+              <span class="mono">15:38</span>
+            </div>
+            <div class="timeline__event">
+              <span class="dot"></span>
+              <div>
+                <strong>Webhook delivery</strong>
+                <p>Outbound callback queued for WMS system.</p>
+              </div>
+              <span class="mono">15:35</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__header">
+            <div>
+              <h2>Logs & observability</h2>
+              <p>Filterable execution logs scoped to workspace.</p>
+            </div>
+            <button class="secondary-button">Open observability hub</button>
+          </div>
+          <div class="grid grid--two">
+            <article class="card">
+              <h3>Action executions</h3>
+              <p class="card__meta">Courier calls · last 30 minutes</p>
+              <ul class="list">
+                <li>
+                  <span class="status status--healthy">Success</span>
+                  Create shipment · Atlas Freight · 2m ago
+                </li>
+                <li>
+                  <span class="status status--warning">Retry</span>
+                  Cancel shipment · HarborLine · 6m ago
+                </li>
+                <li>
+                  <span class="status status--healthy">Success</span>
+                  Generate labels · Skylink · 10m ago
+                </li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Webhook deliveries</h3>
+              <p class="card__meta">Outbound callbacks · last 30 minutes</p>
+              <ul class="list">
+                <li>
+                  <span class="status status--healthy">Delivered</span>
+                  WMS update · 1m ago
+                </li>
+                <li>
+                  <span class="status status--warning">Retrying</span>
+                  ERP sync · 4m ago
+                </li>
+                <li>
+                  <span class="status status--healthy">Delivered</span>
+                  Customer notify · 11m ago
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel auth">
+          <div>
+            <h2>Access & authentication</h2>
+            <p>
+              Keep onboarding fast with workspace-scoped access and predefined
+              roles.
+            </p>
+          </div>
+          <div class="auth__roles">
+            <div class="card card--compact">Account Admin</div>
+            <div class="card card--compact">Workspace Admin</div>
+            <div class="card card--compact">Editor</div>
+            <div class="card card--compact">Support</div>
+            <div class="card card--compact">Viewer</div>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <p>Byship is the logistics execution layer built for clarity and scale.</p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
